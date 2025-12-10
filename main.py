@@ -17,7 +17,7 @@ def main():
             train_data[category] = train_data[category].replace(value, list(categories_dicts[category]).index(value))
             test_data[category] = test_data[category].replace(value, list(categories_dicts[category]).index(value))
     train_data, valid_data = train_test_split(train_data, test_size=0.2, random_state=42)
-    scale = True
+    scale = False
     if scale:
         scaler = sklearn.preprocessing.StandardScaler()
         features = train_data.columns.drop("diagnosed_diabetes")
@@ -27,7 +27,7 @@ def main():
 
     mlflow.sklearn.autolog()
 
-    model = sklearn.neural_network.MLPClassifier(hidden_layer_sizes=(64, 64), alpha=0.03)
+    model = sklearn.neighbors.KNeighborsClassifier(n_neighbors=5)
     model.fit(train_data.drop("diagnosed_diabetes", axis=1), train_data["diagnosed_diabetes"])
     y_score = model.predict_proba(valid_data.drop("diagnosed_diabetes", axis=1))[:, 1]
     y_pred = model.predict(valid_data.drop("diagnosed_diabetes", axis=1))
