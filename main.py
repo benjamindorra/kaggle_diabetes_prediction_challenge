@@ -25,7 +25,7 @@ def main():
 
     mlflow.sklearn.autolog()
 
-    model = sklearn.linear_model.LogisticRegression()
+    model = sklearn.linear_model.SGDClassifier(loss='log_loss')
     model.fit(train_data.drop("diagnosed_diabetes", axis=1), train_data["diagnosed_diabetes"])
     y_score = model.predict_proba(valid_data.drop("diagnosed_diabetes", axis=1))[:, 1]
     y_pred = model.predict(valid_data.drop("diagnosed_diabetes", axis=1))
